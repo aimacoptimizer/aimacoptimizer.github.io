@@ -56,8 +56,46 @@ details[open] .plus{transform:rotate(45deg)}
 .site-nav{justify-content:center;gap:26px;font-size:13.5px}
 .site-nav a{color:#6E6E73;white-space:nowrap}
 .header-download{background:linear-gradient(180deg,#0071E3,#0058B9);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:980px;white-space:nowrap;transition:transform .15s}
-[data-hero-pin]{padding-top:calc(var(--header-height) + 31px)}
+[data-hero-stage]{position:relative}
+[data-hero-pin]{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:calc(var(--header-height) + 31px) 0 56px}
+.js [data-hero-stage]{height:180vh}
+.js [data-hero-pin]{position:sticky;top:0;height:100vh;padding-bottom:0}
 [data-hero-pin] h1,[data-hero-pin] p{text-wrap:balance}
+[data-mac]{position:relative;margin-top:30px}
+html:not(.js) [data-mac]{width:min(calc(100% - 64px),1120px)}
+.js [data-mac]{will-change:transform;transform:scale(.92);perspective:1400px}
+.js [data-hero-copy]>h1{animation:heroIn .6s cubic-bezier(.22,1,.36,1) both}
+.js [data-hero-copy]>p{animation:heroIn .6s cubic-bezier(.22,1,.36,1) .12s both}
+.js [data-hero-copy]>div{animation:heroIn .6s cubic-bezier(.22,1,.36,1) .24s both}
+.js [data-mac]>img{animation:macOpen 2.6s cubic-bezier(.16,1,.3,1) .35s both}
+.hero-card{position:absolute}
+.hero-card[data-card="mem"]{left:-3%;bottom:14%;min-width:200px}
+.hero-card[data-card="disk"]{right:-3%;top:13%;max-width:230px}
+.hero-card[data-card="ai"]{right:-2%;bottom:16%;max-width:230px}
+.js [data-card="mem"]{animation:cardPop .8s cubic-bezier(.22,1,.36,1) 2.7s both}
+.js [data-card="disk"],.js [data-card="ai"]{transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.js [data-card="disk"]:not(.is-visible),.js [data-card="ai"]:not(.is-visible){opacity:0;transform:scale(.85) translateY(14px)}
+.js [data-chat-part]{transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+.js [data-chat-group].is-pending [data-chat-part]:not(.is-visible){opacity:0;transform:translateY(14px)}
+.js [data-reveal]{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.js [data-reveal].is-pending{opacity:0;transform:translateY(24px)}
+.ai-stat{border:1px solid rgba(45,212,191,.2);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.ai-stat-value{font-size:32px;font-weight:700;color:#0D9488;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ai-stat-label{font-size:13px;color:#6E6E73}
+.price-line,.price-value{display:flex;align-items:baseline;gap:6px}
+.price-line{flex-wrap:wrap}
+.price-value{white-space:nowrap}
+.price-amount{font-size:40px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.price-currency{font-size:14px;font-weight:600;color:#6E6E73}
+.price-currency:empty{display:none}
+.comparison-table{border:1px solid #D2D2D7;border-radius:16px;overflow:hidden;font-size:13.5px}
+.comparison-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) repeat(2,minmax(0,1.2fr));border-bottom:1px solid #E5E5EA}
+.comparison-head{background:#F5F5F7;font-weight:600}
+:where(#compareRows) .comparison-row:last-child{border-bottom:0}
+.comparison-cell{min-width:0;padding:14px 20px;color:#6E6E73;overflow-wrap:anywhere}
+.comparison-topic{padding-inline:24px;color:#1D1D1F}
+.comparison-product{background:rgba(45,212,191,.05);color:#0B766D;font-weight:600;font-variant-numeric:tabular-nums}
+.comparison-cell-label{display:none}
 .activity-chart{flex:2;min-width:320px;padding:16px 18px}
 .demo-copy{min-width:min(260px,100%)}
 .safety-items,.pro-items{display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
@@ -96,7 +134,16 @@ details[open] .plus{transform:rotate(45deg)}
   .grid-3{grid-template-columns:1fr !important}
   .grid-2{grid-template-columns:1fr !important}
   .pricing-grid{grid-template-columns:minmax(0,360px) !important}
-  .hero-card{display:none !important}
+  .js .hero-card{display:none !important}
+  html:not(.js) [data-mac]{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  html:not(.js) .hero-card{box-sizing:border-box;position:static;min-width:0;max-width:none}
+  .comparison-table{border:0;border-radius:0;overflow:visible}
+  .comparison-head{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #compareRows{display:grid;gap:12px}
+  #compareRows .comparison-row{grid-template-columns:minmax(0,1fr);border:1px solid #D2D2D7;border-radius:14px;overflow:hidden}
+  .comparison-cell{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:10px 14px}
+  .comparison-topic{display:block;background:#F5F5F7;font-weight:600}
+  .comparison-cell-label{display:block;font-weight:600}
   .panel-pad{padding:36px 22px !important}
   .activity-chart{min-width:0}
 }
@@ -129,7 +176,7 @@ details[open] .plus{transform:rotate(45deg)}
     { "@type": "Question", "name": "無料版にはどんな制限がありますか?", "acceptedAnswer": { "@type": "Answer", "text": "Freeでは、メモリ診断・整理、タブ分析、詳細診断、無料のオンデバイスAI相談、ストレージ分析と承認付きの手動整理を利用できます。Proでは、スケジュール自動最適化、自動ディスクガード、履歴・トレンド、詳細な週次レポートが追加されます。" } },
     { "@type": "Question", "name": "「実測表示」とは何ですか?", "acceptedAnswer": { "@type": "Answer", "text": "整理の前後で実際に計測したメモリ使用量の差を表示します。ストレージ整理でも、操作前後の実サイズ差を確認できます。" } },
     { "@type": "Question", "name": "一般的なメモリ解放アプリと何が違いますか?", "acceptedAnswer": { "@type": "Answer", "text": "macOSのキャッシュを繰り返し空にする purge は使いません。メモリプレッシャーやSwap、アプリごとの使用量を確認して負荷の原因を見つけ、承認されたアプリやタブだけを整理します。操作の前後を計測し、変化を表示します。" } },
-    { "@type": "Question", "name": "AI相談に追加料金はかかりますか? データはどこに送られますか?", "acceptedAnswer": { "@type": "Answer", "text": "AI相談に追加料金はかかりません。ファイル内容と診断結果はMac上で処理します。改善のため匿名の利用統計（起動回数・使った機能・バージョン）を送信します（初期ON・設定でいつでもOFF）。ライセンス確認と更新確認には通信を使います。" } },
+    { "@type": "Question", "name": "AI相談に追加料金はかかりますか? データはどこに送られますか?", "acceptedAnswer": { "@type": "Answer", "text": "AI相談に追加料金はかかりません。ファイル内容と診断結果はMac上で処理します。アプリ改善のため、起動回数・使った機能・バージョン・プラン区分・ライセンス有効化などの匿名の利用統計と、端末内でランダムに生成した識別子を送信します（初期ON・設定でいつでもOFF）。ライセンス確認と更新確認には通信を使います。" } },
     { "@type": "Question", "name": "ファイルを間違って消してしまう心配はありませんか?", "acceptedAnswer": { "@type": "Answer", "text": "個人ファイルとアプリはゴミ箱へ移動します。再生成できるキャッシュ・ログ・一時ファイルは、対象と復元できないことを表示し、明示的に選択された項目だけを直接削除します。フォントやシステム領域は保護対象です。" } },
     { "@type": "Question", "name": "App Store外のアプリですが、安全ですか?", "acceptedAnswer": { "@type": "Answer", "text": "AppleのDeveloper IDで署名し、公証（Notarization）を受けています。" } },
     { "@type": "Question", "name": "常駐させるとMacが重くなりませんか?", "acceptedAnswer": { "@type": "Answer", "text": "低負荷で動作するよう設計されており、ウィンドウ非表示中は監視の頻度を自動的に絞ります。" } },
@@ -167,16 +214,16 @@ details[open] .plus{transform:rotate(45deg)}
 <main>
 
 <!-- S1 HERO -->
-<section data-hero-stage="1" style="position:relative;height:180vh">
-  <div data-hero-pin="" style="position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center">
+<section data-hero-stage="1">
+  <div data-hero-pin>
     <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
       <div style="position:absolute;top:-180px;right:-120px;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(0,113,227,0.10),transparent 65%);animation:aura 26s linear infinite"></div>
       <div style="position:absolute;bottom:-260px;left:-160px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(13,148,136,0.08),transparent 65%);animation:aura 32s linear infinite reverse"></div>
     </div>
-    <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:0 32px">
-      <h1 style="margin:0;font-size:clamp(2.6rem,5.5vw,4.2rem);font-weight:700;letter-spacing:-0.02em;line-height:1.18;animation:heroIn .6s cubic-bezier(0.22,1,0.36,1) both" data-t="h1">Macの調子を、実測で見守る。</h1>
-      <p style="margin:0;max-width:600px;color:#6E6E73;font-size:16.5px;line-height:1.8;animation:heroIn .6s cubic-bezier(0.22,1,0.36,1) .12s both" data-t="h1sub">Macが重くなった原因をメニューバーから確認。負荷の高いアプリやタブを選んで整理し、前後の変化を実測で確かめられます。オンデバイスAI相談も無料です。</p>
-      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;animation:heroIn .6s cubic-bezier(0.22,1,0.36,1) .24s both">
+    <div data-hero-copy style="position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:0 32px">
+      <h1 style="margin:0;font-size:clamp(2.6rem,5.5vw,4.2rem);font-weight:700;letter-spacing:-0.02em;line-height:1.18" data-t="h1">Macの調子を、実測で見守る。</h1>
+      <p style="margin:0;max-width:600px;color:#6E6E73;font-size:16.5px;line-height:1.8" data-t="h1sub">Macが重くなった原因をメニューバーから確認。負荷の高いアプリやタブを選んで整理し、前後の変化を実測で確かめられます。オンデバイスAI相談も無料です。</p>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
         <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center">
           <a href="#download" class="btn-primary" style="background:linear-gradient(180deg,#0071E3,#0058B9);color:#fff;font-weight:600;font-size:15.5px;padding:13px 26px;border-radius:980px;box-shadow:0 8px 28px rgba(0,113,227,0.28);transition:transform .15s" data-t="ctaPrimary">無料でダウンロード (.dmg)</a>
           <a href="#pricing" class="btn-secondary" style="color:#6E6E73;border:1px solid #D2D2D7;padding:12px 22px;border-radius:980px;font-size:14.5px" data-t="ctaSecondary">料金を見る</a>
@@ -184,18 +231,18 @@ details[open] .plus{transform:rotate(45deg)}
         <span style="font-size:12px;color:#86868B" data-t="ctaPrimarySub">Apple公証済み / macOS 13+</span>
       </div>
     </div>
-    <div data-mac="" style="position: relative; margin-top: 30px; will-change: transform; transform: scale(0.9200) translateY(0.0px); perspective: 1400px;">
-      <img src="assets/amo-hero-macbook.png" alt="AI Mac Optimizer" style="display:block;width:100%;height:auto;filter:drop-shadow(0 26px 44px rgba(0,0,0,0.20));transform-origin:50% 100%;animation:macOpen 2.6s cubic-bezier(0.16,1,0.3,1) .35s both">
-      <div data-card="mem" class="hero-card" style="position:absolute;left:-3%;bottom:14%;animation:cardPop .8s cubic-bezier(0.22,1,0.36,1) 2.7s both;background:rgba(255,255,255,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:8px;min-width:200px;box-shadow:0 16px 40px rgba(0,0,0,0.18);text-align:left">
+    <div data-mac>
+      <img src="assets/amo-hero-macbook.png" alt="AI Mac Optimizer" style="display:block;width:100%;height:auto;filter:drop-shadow(0 26px 44px rgba(0,0,0,0.20));transform-origin:50% 100%">
+      <div data-card="mem" class="hero-card" style="background:rgba(255,255,255,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 16px 40px rgba(0,0,0,0.18);text-align:left">
         <span style="font-size:11.5px;color:#6E6E73" data-t="hudMem">メモリ使用中</span>
         <span data-hud-pct="" style="font-size:32px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;color:#1D1D1F;line-height:1">77%</span>
         <div style="height:6px;border-radius:3px;background:rgba(0,0,0,0.08);overflow:hidden"><div data-hud-bar="" style="width:77%;height:100%;border-radius:3px;background:linear-gradient(90deg,#FEBC2E,#FF9F0A)"></div></div>
-        <div data-hud-freed="" style="opacity:0.25;transition:opacity .3s;display:flex;flex-direction:column;margin-top:2px">
+        <div data-hud-freed="" style="transition:opacity .3s;display:flex;flex-direction:column;margin-top:2px">
           <span data-hud-freed-num="" style="font-size:19px;font-weight:700;color:#1FA463;font-variant-numeric:tabular-nums">—</span>
           <span style="font-size:11px;color:#6E6E73" data-t="freedLabel">画面デモ（実測結果の表示例）</span>
         </div>
       </div>
-      <div data-card="disk" class="hero-card" style="position:absolute;right:-3%;top:13%;opacity:0;transform:scale(0.85) translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(0.22,1,0.36,1);background:rgba(255,255,255,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:7px;max-width:230px;box-shadow:0 16px 40px rgba(0,0,0,0.18);text-align:left">
+      <div data-card="disk" class="hero-card" style="background:rgba(255,255,255,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:7px;box-shadow:0 16px 40px rgba(0,0,0,0.18);text-align:left">
         <div style="display:flex;align-items:center;gap:8px">
           <span style="width:9px;height:9px;border-radius:50%;background:#FF9F0A"></span>
           <span style="font-size:12.5px;font-weight:600;color:#1D1D1F" data-t="hudDiskTitle">ディスク容量アラート</span>
@@ -203,7 +250,7 @@ details[open] .plus{transform:rotate(45deg)}
         <span style="font-size:12px;color:#6E6E73;line-height:1.6" data-t="hudDiskBody">空き容量が残り 12 GB です</span>
         <span style="align-self:flex-start;font-size:11.5px;font-weight:600;color:#0071E3;background:rgba(0,113,227,0.10);border-radius:980px;padding:5px 11px" data-t="hudDiskAction">安全にクリーンアップ</span>
       </div>
-      <div data-card="ai" class="hero-card" style="position:absolute;right:-2%;bottom:16%;opacity:0;transform:scale(0.85) translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(0.22,1,0.36,1);background:rgba(255,255,255,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:7px;max-width:230px;box-shadow:0 16px 40px rgba(0,0,0,0.18);text-align:left">
+      <div data-card="ai" class="hero-card" style="background:rgba(255,255,255,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:7px;box-shadow:0 16px 40px rgba(0,0,0,0.18);text-align:left">
         <div style="display:flex;align-items:center;gap:8px">
           <span style="width:9px;height:9px;border-radius:50%;background:#0D9488"></span>
           <span style="font-size:12.5px;font-weight:600;color:#1D1D1F" data-t="hudAiTitle">AI最適化提案</span>
@@ -328,13 +375,26 @@ details[open] .plus{transform:rotate(45deg)}
     <div class="panel-pad" style="background:linear-gradient(180deg,rgba(45,212,191,0.06),#FFFFFF);border:1px solid rgba(45,212,191,0.25);border-radius:24px;padding:64px;display:flex;flex-direction:column;gap:48px;align-items:center">
       <div style="max-width:640px;display:flex;flex-direction:column;gap:18px;text-align:center;align-items:center">
         <h2 style="margin:0;font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:700;letter-spacing:-0.02em;line-height:1.4" data-t="s7h">AI相談はローカル処理を中心に。</h2>
-        <p style="margin:0;color:#6E6E73;font-size:16px;line-height:1.9" data-t="s7body">ファイル内容と診断結果はMac上で処理します。改善のため匿名の利用統計（起動回数・使った機能・バージョン）を送信します（初期ON・設定でいつでもOFF）。ライセンス確認と更新確認には通信を使います。AI相談に追加費用はかかりません。</p>
+        <p style="margin:0;color:#6E6E73;font-size:16px;line-height:1.9" data-t="s7body">ファイル内容と診断結果はMac上で処理します。アプリ改善のため、起動回数・使った機能・バージョン・プラン区分・ライセンス有効化などの匿名の利用統計と、端末内でランダムに生成した識別子を送信します（初期ON・設定でいつでもOFF）。ライセンス確認と更新確認には通信を使います。AI相談に追加費用はかかりません。</p>
       </div>
-      <div id="aiStats" class="grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%;max-width:760px"></div>
+      <div id="aiStats" class="grid-3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%;max-width:760px">
+        <div class="ai-stat">
+          <span class="ai-stat-value" data-t="aiLocal">Mac内</span>
+          <span class="ai-stat-label" data-t="aiLocalLabel">ファイル内容・診断結果</span>
+        </div>
+        <div class="ai-stat">
+          <span class="ai-stat-value" data-t="aiStatsSetting">設定でOFF可</span>
+          <span class="ai-stat-label" data-t="aiStatsLabel">匿名の利用統計</span>
+        </div>
+        <div class="ai-stat">
+          <span class="ai-stat-value" data-t="aiNetwork">通信あり</span>
+          <span class="ai-stat-label" data-t="aiNetworkLabel">ライセンス・更新確認</span>
+        </div>
+      </div>
       <div data-chat-group="" style="width:100%;max-width:560px;display:flex;flex-direction:column;gap:12px">
-        <div data-chat-part="1" style="align-self: flex-end; background: rgb(0, 113, 227); color: rgb(255, 255, 255); border-radius: 14px 14px 4px 14px; padding: 12px 16px; font-size: 14px; line-height: 1.6; max-width: 80%; opacity: 1; transform: translateY(0); transition: opacity .55s cubic-bezier(0.22,1,0.36,1), transform .55s cubic-bezier(0.22,1,0.36,1);" data-t="chatQ">最近メモリプレッシャーが高いのはなぜ?</div>
-        <div data-chat-part="2" style="align-self: flex-start; background: rgb(245, 245, 247); border-radius: 14px 14px 14px 4px; padding: 12px 16px; font-size: 14px; line-height: 1.7; color: rgb(29, 29, 31); max-width: 88%; border: 1px solid rgb(210, 210, 215); opacity: 0; transform: translateY(14px); transition: opacity .55s cubic-bezier(0.22,1,0.36,1), transform .55s cubic-bezier(0.22,1,0.36,1);" data-t="chatA">メモリプレッシャーとSwapの状態を確認し、負荷の高いアプリや不要なタブを整理してから最適化する手順を案内します。</div>
-        <span data-chat-part="3" style="font-size: 11.5px; color: rgb(13, 148, 136); display: flex; align-items: center; gap: 6px; opacity: 0; transform: translateY(14px); transition: opacity .55s cubic-bezier(0.22,1,0.36,1), transform .55s cubic-bezier(0.22,1,0.36,1);"><span style="width:6px;height:6px;border-radius:50%;background:#0D9488"></span><span data-t="chatNote">オンデバイスAI ── オフラインでも動作</span></span>
+        <div data-chat-part="1" style="align-self: flex-end; background: rgb(0, 113, 227); color: rgb(255, 255, 255); border-radius: 14px 14px 4px 14px; padding: 12px 16px; font-size: 14px; line-height: 1.6; max-width: 80%" data-t="chatQ">最近メモリプレッシャーが高いのはなぜ?</div>
+        <div data-chat-part="2" style="align-self: flex-start; background: rgb(245, 245, 247); border-radius: 14px 14px 14px 4px; padding: 12px 16px; font-size: 14px; line-height: 1.7; color: rgb(29, 29, 31); max-width: 88%; border: 1px solid rgb(210, 210, 215)" data-t="chatA">メモリプレッシャーとSwapの状態を確認し、負荷の高いアプリや不要なタブを整理してから最適化する手順を案内します。</div>
+        <span data-chat-part="3" style="font-size: 11.5px; color: rgb(13, 148, 136); display: flex; align-items: center; gap: 6px"><span style="width:6px;height:6px;border-radius:50%;background:#0D9488"></span><span data-t="chatNote">オンデバイスAI ── オフラインでも動作</span></span>
       </div>
     </div>
   </div>
@@ -365,7 +425,7 @@ details[open] .plus{transform:rotate(45deg)}
       <div style="background:#FFFFFF;border:1px solid #D2D2D7;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:22px">
         <div style="display:flex;flex-direction:column;gap:6px">
           <span style="font-weight:600;font-size:14px;color:#6E6E73">Free</span>
-          <span style="font-size:40px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">¥0</span>
+          <div class="price-value"><span class="price-amount">¥0</span> <span class="price-currency" data-t="priceCurrency"></span></div>
           <span style="font-size:12.5px;color:#86868B" data-t="freeUnit">ずっと無料</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:11px;flex:1">
@@ -379,8 +439,8 @@ details[open] .plus{transform:rotate(45deg)}
         <span style="position:absolute;top:-12px;left:32px;background:linear-gradient(90deg,#0071E3,#0D9488);color:#fff;font-size:11.5px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:0.04em" data-t="proBadge">おすすめ</span>
         <div style="display:flex;flex-direction:column;gap:6px">
           <span style="font-weight:600;font-size:14px;color:#6E6E73" data-t="planMonthly">Pro 月額</span>
-          <div style="display:flex;align-items:baseline;gap:2px">
-            <span style="font-size:40px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">¥480</span>
+          <div class="price-line">
+            <div class="price-value"><span class="price-amount">¥480</span> <span class="price-currency" data-t="priceCurrency"></span></div>
             <span style="font-size:16px;color:#6E6E73" data-t="monthlyUnit">/月</span>
           </div>
           <span style="font-size:12.5px;color:#6E6E73" data-t="monthlyCancel">いつでも解約できます</span>
@@ -398,8 +458,8 @@ details[open] .plus{transform:rotate(45deg)}
       <div style="background:#FFFFFF;border:1px solid #D2D2D7;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:22px">
         <div style="display:flex;flex-direction:column;gap:6px">
           <span style="font-weight:600;font-size:14px;color:#6E6E73" data-t="planLifetime">Pro 買い切り</span>
-          <div style="display:flex;align-items:baseline;gap:8px">
-            <span style="font-size:40px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">¥4,980</span>
+          <div class="price-line">
+            <div class="price-value"><span class="price-amount">¥4,980</span> <span class="price-currency" data-t="priceCurrency"></span></div>
             <span style="font-size:14px;color:#6E6E73" data-t="proOnce">買い切り</span>
           </div>
           <span style="font-size:12.5px;color:#86868B" data-t="proPayback">一括払いで、月々の更新はありません。</span>
@@ -420,16 +480,120 @@ details[open] .plus{transform:rotate(45deg)}
 <!-- S10 COMPARISON -->
 <section data-reveal="1" style="padding:150px 0 0">
   <div style="max-width:1120px;margin:0 auto;padding:0 32px;display:flex;flex-direction:column;gap:40px">
-    <h2 style="margin:0;font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:700;letter-spacing:-0.02em" data-t="s10h">診断から整理、結果の確認まで。</h2>
-    <div style="overflow-x:auto;border:1px solid #D2D2D7;border-radius:16px">
-      <div style="min-width:720px">
-        <div style="display:grid;grid-template-columns:2fr 1.4fr 1.2fr 1.2fr;border-bottom:1px solid #D2D2D7;background:#F5F5F7">
-          <div style="padding:16px 24px"></div>
-          <div style="padding:16px 20px;font-weight:600;font-size:13.5px;color:#0D9488;background:rgba(45,212,191,0.05)">AI Mac Optimizer</div>
-          <div style="padding:16px 20px;font-weight:600;font-size:13.5px;color:#6E6E73" data-t="colCleaner">一般的なクリーナーアプリ</div>
-          <div style="padding:16px 20px;font-weight:600;font-size:13.5px;color:#6E6E73" data-t="colMonitor">システムモニタアプリ</div>
+    <h2 id="comparisonHeading" style="margin:0;font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:700;letter-spacing:-0.02em" data-t="s10h">診断から整理、結果の確認まで。</h2>
+    <div class="comparison-table" role="table" aria-labelledby="comparisonHeading">
+      <div class="comparison-row comparison-head" role="row">
+        <div class="comparison-cell" role="cell"></div>
+        <div class="comparison-cell comparison-product" role="columnheader">AI Mac Optimizer</div>
+        <div class="comparison-cell" role="columnheader" data-t="colCleaner">一般的なクリーナーアプリ</div>
+        <div class="comparison-cell" role="columnheader" data-t="colMonitor">システムモニタアプリ</div>
+      </div>
+      <div id="compareRows" role="rowgroup">
+        <div class="comparison-row" role="row">
+          <div class="comparison-cell comparison-topic" role="rowheader" data-t="compareMeasurementLabel">実測値の表示</div>
+          <div class="comparison-cell comparison-product" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true">AI Mac Optimizer</span>
+            <span data-t="compareMeasurementUs">✓ 実測のみ</span>
+          </div>
+          <div class="comparison-cell" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true" data-t="colCleaner">一般的なクリーナーアプリ</span>
+            <span data-t="compareMeasurementCleaner">予測中心</span>
+          </div>
+          <div class="comparison-cell" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true" data-t="colMonitor">システムモニタアプリ</span>
+            <span data-t="compareMeasurementMonitor">表示のみ</span>
+          </div>
         </div>
-        <div id="compareRows"><div style="display:grid;grid-template-columns:2fr 1.4fr 1.2fr 1.2fr;border-bottom:1px solid #E5E5EA;font-size:13.5px"><div style="padding:14px 24px;color:#1D1D1F">実測値の表示</div><div style="padding:14px 20px;color:#0D9488;font-weight:600;background:rgba(45,212,191,0.05);font-variant-numeric:tabular-nums">✓ 実測のみ</div><div style="padding:14px 20px;color:#6E6E73">予測中心</div><div style="padding:14px 20px;color:#6E6E73">表示のみ</div></div><div style="display:grid;grid-template-columns:2fr 1.4fr 1.2fr 1.2fr;border-bottom:1px solid #E5E5EA;font-size:13.5px"><div style="padding:14px 24px;color:#1D1D1F">ストレージ分析と削除</div><div style="padding:14px 20px;color:#0D9488;font-weight:600;background:rgba(45,212,191,0.05);font-variant-numeric:tabular-nums">✓</div><div style="padding:14px 20px;color:#6E6E73">✓</div><div style="padding:14px 20px;color:#6E6E73">—</div></div><div style="display:grid;grid-template-columns:2fr 1.4fr 1.2fr 1.2fr;border-bottom:1px solid #E5E5EA;font-size:13.5px"><div style="padding:14px 24px;color:#1D1D1F">常駐監視</div><div style="padding:14px 20px;color:#0D9488;font-weight:600;background:rgba(45,212,191,0.05);font-variant-numeric:tabular-nums">✓</div><div style="padding:14px 20px;color:#6E6E73">—</div><div style="padding:14px 20px;color:#6E6E73">✓</div></div><div style="display:grid;grid-template-columns:2fr 1.4fr 1.2fr 1.2fr;border-bottom:1px solid #E5E5EA;font-size:13.5px"><div style="padding:14px 24px;color:#1D1D1F">オンデバイスAI相談</div><div style="padding:14px 20px;color:#0D9488;font-weight:600;background:rgba(45,212,191,0.05);font-variant-numeric:tabular-nums">✓</div><div style="padding:14px 20px;color:#6E6E73">—</div><div style="padding:14px 20px;color:#6E6E73">—</div></div><div style="display:grid;grid-template-columns:2fr 1.4fr 1.2fr 1.2fr;border-bottom:1px solid #E5E5EA;font-size:13.5px"><div style="padding:14px 24px;color:#1D1D1F">追加AI費用</div><div style="padding:14px 20px;color:#0D9488;font-weight:600;background:rgba(45,212,191,0.05);font-variant-numeric:tabular-nums">¥0</div><div style="padding:14px 20px;color:#6E6E73">—</div><div style="padding:14px 20px;color:#6E6E73">—</div></div><div style="display:grid;grid-template-columns:2fr 1.4fr 1.2fr 1.2fr;border-bottom:1px solid #E5E5EA;font-size:13.5px"><div style="padding:14px 24px;color:#1D1D1F">料金</div><div style="padding:14px 20px;color:#0D9488;font-weight:600;background:rgba(45,212,191,0.05);font-variant-numeric:tabular-nums">¥480/月・買い切り¥4,980</div><div style="padding:14px 20px;color:#6E6E73">年 約¥8,000〜（サブスク）</div><div style="padding:14px 20px;color:#6E6E73">製品による</div></div><div style="display:grid;grid-template-columns:2fr 1.4fr 1.2fr 1.2fr;border-bottom:1px solid #E5E5EA;font-size:13.5px"><div style="padding:14px 24px;color:#1D1D1F">Apple公証</div><div style="padding:14px 20px;color:#0D9488;font-weight:600;background:rgba(45,212,191,0.05);font-variant-numeric:tabular-nums">✓</div><div style="padding:14px 20px;color:#6E6E73">✓</div><div style="padding:14px 20px;color:#6E6E73">製品による</div></div></div>
+        <div class="comparison-row" role="row">
+          <div class="comparison-cell comparison-topic" role="rowheader" data-t="compareStorageLabel">ストレージ分析と削除</div>
+          <div class="comparison-cell comparison-product" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true">AI Mac Optimizer</span>
+            <span data-t="compareStorageUs">✓</span>
+          </div>
+          <div class="comparison-cell" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true" data-t="colCleaner">一般的なクリーナーアプリ</span>
+            <span data-t="compareStorageCleaner">✓</span>
+          </div>
+          <div class="comparison-cell" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true" data-t="colMonitor">システムモニタアプリ</span>
+            <span data-t="compareStorageMonitor">—</span>
+          </div>
+        </div>
+        <div class="comparison-row" role="row">
+          <div class="comparison-cell comparison-topic" role="rowheader" data-t="compareMonitoringLabel">常駐監視</div>
+          <div class="comparison-cell comparison-product" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true">AI Mac Optimizer</span>
+            <span data-t="compareMonitoringUs">✓</span>
+          </div>
+          <div class="comparison-cell" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true" data-t="colCleaner">一般的なクリーナーアプリ</span>
+            <span data-t="compareMonitoringCleaner">—</span>
+          </div>
+          <div class="comparison-cell" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true" data-t="colMonitor">システムモニタアプリ</span>
+            <span data-t="compareMonitoringMonitor">✓</span>
+          </div>
+        </div>
+        <div class="comparison-row" role="row">
+          <div class="comparison-cell comparison-topic" role="rowheader" data-t="compareAiLabel">オンデバイスAI相談</div>
+          <div class="comparison-cell comparison-product" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true">AI Mac Optimizer</span>
+            <span data-t="compareAiUs">✓</span>
+          </div>
+          <div class="comparison-cell" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true" data-t="colCleaner">一般的なクリーナーアプリ</span>
+            <span data-t="compareAiCleaner">—</span>
+          </div>
+          <div class="comparison-cell" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true" data-t="colMonitor">システムモニタアプリ</span>
+            <span data-t="compareAiMonitor">—</span>
+          </div>
+        </div>
+        <div class="comparison-row" role="row">
+          <div class="comparison-cell comparison-topic" role="rowheader" data-t="compareAiCostLabel">追加AI費用</div>
+          <div class="comparison-cell comparison-product" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true">AI Mac Optimizer</span>
+            <span data-t="compareAiCostUs">¥0</span>
+          </div>
+          <div class="comparison-cell" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true" data-t="colCleaner">一般的なクリーナーアプリ</span>
+            <span data-t="compareAiCostCleaner">—</span>
+          </div>
+          <div class="comparison-cell" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true" data-t="colMonitor">システムモニタアプリ</span>
+            <span data-t="compareAiCostMonitor">—</span>
+          </div>
+        </div>
+        <div class="comparison-row" role="row">
+          <div class="comparison-cell comparison-topic" role="rowheader" data-t="comparePricingLabel">料金</div>
+          <div class="comparison-cell comparison-product" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true">AI Mac Optimizer</span>
+            <span data-t="comparePricingUs">¥480/月・買い切り¥4,980</span>
+          </div>
+          <div class="comparison-cell" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true" data-t="colCleaner">一般的なクリーナーアプリ</span>
+            <span data-t="comparePricingCleaner">年 約¥8,000〜（サブスク）</span>
+          </div>
+          <div class="comparison-cell" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true" data-t="colMonitor">システムモニタアプリ</span>
+            <span data-t="comparePricingMonitor">製品による</span>
+          </div>
+        </div>
+        <div class="comparison-row" role="row">
+          <div class="comparison-cell comparison-topic" role="rowheader" data-t="compareNotarizationLabel">Apple公証</div>
+          <div class="comparison-cell comparison-product" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true">AI Mac Optimizer</span>
+            <span data-t="compareNotarizationUs">✓</span>
+          </div>
+          <div class="comparison-cell" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true" data-t="colCleaner">一般的なクリーナーアプリ</span>
+            <span data-t="compareNotarizationCleaner">✓</span>
+          </div>
+          <div class="comparison-cell" role="cell">
+            <span class="comparison-cell-label" aria-hidden="true" data-t="colMonitor">システムモニタアプリ</span>
+            <span data-t="compareNotarizationMonitor">製品による</span>
+          </div>
+        </div>
       </div>
     </div>
     <span style="font-size:12px;color:#86868B" data-t="s10note">※ カテゴリ別の一般的な傾向との比較です。特定製品との比較ではありません。</span>
@@ -455,7 +619,7 @@ details[open] .plus{transform:rotate(45deg)}
       </details>
       <details class="faq-item">
         <summary><span>AI相談に追加料金はかかりますか? データはどこに送られますか?</span><span class="plus" aria-hidden="true">＋</span></summary>
-        <p>AI相談に追加料金はかかりません。ファイル内容と診断結果はMac上で処理します。改善のため匿名の利用統計（起動回数・使った機能・バージョン）を送信します（初期ON・設定でいつでもOFF）。ライセンス確認と更新確認には通信を使います。</p>
+        <p>AI相談に追加料金はかかりません。ファイル内容と診断結果はMac上で処理します。アプリ改善のため、起動回数・使った機能・バージョン・プラン区分・ライセンス有効化などの匿名の利用統計と、端末内でランダムに生成した識別子を送信します（初期ON・設定でいつでもOFF）。ライセンス確認と更新確認には通信を使います。</p>
       </details>
       <details class="faq-item">
         <summary><span>ファイルを間違って消してしまう心配はありませんか?</span><span class="plus" aria-hidden="true">＋</span></summary>
@@ -538,6 +702,7 @@ var PORTAL_URL = document.getElementById('footManageSub').href;
 /* ===== i18n 辞書（JA / EN / ZH） ===== */
 var DICT = {
   ja: {
+    priceCurrency: '',
     pageTitle: 'Macの容量・メモリを軽くする最適化アプリ｜AI Mac Optimizer（無料）',
     articlesHeading: 'Macの困りごと、記事で解決。', articlesBrowse: '記事をもっと見る →',
     navFeatures: '機能', navSafety: '安全性', navPricing: '料金', navFaq: 'FAQ', navDownload: '無料ダウンロード',
@@ -575,8 +740,10 @@ var DICT = {
     safetySelection: '対象は明示し、項目ごとに選択できます',
     s6mockTitle: 'ゴミ箱へ移す個人ファイルを選択', s6mockNote: 'この画面例の項目はゴミ箱から復元できます', s6mockBtn: '選択した2件をゴミ箱へ',
     s7h: 'AI相談はローカル処理を中心に。',
-    s7body: 'ファイル内容と診断結果はMac上で処理します。改善のため匿名の利用統計（起動回数・使った機能・バージョン）を送信します（初期ON・設定でいつでもOFF）。ライセンス確認と更新確認には通信を使います。AI相談に追加費用はかかりません。',
-    aiStats: [ { v: 'Mac内', l: 'ファイル内容・診断結果' }, { v: '設定でOFF可', l: '匿名の利用統計' }, { v: '通信あり', l: 'ライセンス・更新確認' } ],
+    s7body: 'ファイル内容と診断結果はMac上で処理します。アプリ改善のため、起動回数・使った機能・バージョン・プラン区分・ライセンス有効化などの匿名の利用統計と、端末内でランダムに生成した識別子を送信します（初期ON・設定でいつでもOFF）。ライセンス確認と更新確認には通信を使います。AI相談に追加費用はかかりません。',
+    aiLocal: 'Mac内', aiLocalLabel: 'ファイル内容・診断結果',
+    aiStatsSetting: '設定でOFF可', aiStatsLabel: '匿名の利用統計',
+    aiNetwork: '通信あり', aiNetworkLabel: 'ライセンス・更新確認',
     chatQ: '最近メモリプレッシャーが高いのはなぜ?',
     chatA: 'メモリプレッシャーとSwapの状態を確認し、負荷の高いアプリや不要なタブを整理してから最適化する手順を案内します。',
     chatNote: 'オンデバイスAI ── オフラインでも動作',
@@ -597,15 +764,13 @@ var DICT = {
     proCta: 'Proを購入',
     s10h: "診断から整理、結果の確認まで。",
     colCleaner: '一般的なクリーナーアプリ', colMonitor: 'システムモニタアプリ',
-    compareRows: [
-      { label: '実測値の表示', us: '✓ 実測のみ', cleaner: '予測中心', monitor: '表示のみ' },
-      { label: 'ストレージ分析と削除', us: '✓', cleaner: '✓', monitor: '—' },
-      { label: '常駐監視', us: '✓', cleaner: '—', monitor: '✓' },
-      { label: 'オンデバイスAI相談', us: '✓', cleaner: '—', monitor: '—' },
-      { label: '追加AI費用', us: '¥0', cleaner: '—', monitor: '—' },
-      { label: '料金', us: '¥480/月・買い切り¥4,980', cleaner: '年 約¥8,000〜（サブスク）', monitor: '製品による' },
-      { label: 'Apple公証', us: '✓', cleaner: '✓', monitor: '製品による' }
-    ],
+    compareMeasurementLabel: '実測値の表示', compareMeasurementUs: '✓ 実測のみ', compareMeasurementCleaner: '予測中心', compareMeasurementMonitor: '表示のみ',
+    compareStorageLabel: 'ストレージ分析と削除', compareStorageUs: '✓', compareStorageCleaner: '✓', compareStorageMonitor: '—',
+    compareMonitoringLabel: '常駐監視', compareMonitoringUs: '✓', compareMonitoringCleaner: '—', compareMonitoringMonitor: '✓',
+    compareAiLabel: 'オンデバイスAI相談', compareAiUs: '✓', compareAiCleaner: '—', compareAiMonitor: '—',
+    compareAiCostLabel: '追加AI費用', compareAiCostUs: '¥0', compareAiCostCleaner: '—', compareAiCostMonitor: '—',
+    comparePricingLabel: '料金', comparePricingUs: '¥480/月・買い切り¥4,980', comparePricingCleaner: '年 約¥8,000〜（サブスク）', comparePricingMonitor: '製品による',
+    compareNotarizationLabel: 'Apple公証', compareNotarizationUs: '✓', compareNotarizationCleaner: '✓', compareNotarizationMonitor: '製品による',
     s10note: '※ カテゴリ別の一般的な傾向との比較です。特定製品との比較ではありません。',
     s12h: '今日から、実測で。',
     s12body: '公証済みDMG、ダウンロードして数十秒で使いはじめられます。',
@@ -614,6 +779,7 @@ var DICT = {
     footTokushoho: '特定商取引法に基づく表記', footPrivacy: 'プライバシーポリシー', footContact: 'お問い合わせ', footManageSub: 'サブスクの管理・解約'
   },
   en: {
+    priceCurrency: '(JPY)',
     pageTitle: 'AI Mac Optimizer | Mac diagnostics and cleanup',
     articlesHeading: 'Tips for common Mac problems (Japanese articles)', articlesBrowse: 'Browse all articles →',
     navFeatures: 'Features', navSafety: 'Safety', navPricing: 'Pricing', navFaq: 'FAQ', navDownload: 'Download Free',
@@ -651,8 +817,10 @@ var DICT = {
     safetySelection: 'Targets are shown and selected item by item',
     s6mockTitle: 'Select personal files to move to Trash', s6mockNote: 'Items in this example can be restored from Trash', s6mockBtn: 'Move 2 items to Trash',
     s7h: 'Local-first AI guidance.',
-    s7body: 'File contents and diagnostic results are processed on your Mac. The app sends anonymous usage statistics (launch count, features used, app version) to help improve the app. This setting is on by default, and you can turn it off anytime in Settings. License validation and update checks use network access. AI guidance has no additional usage fee.',
-    aiStats: [ { v: 'On Mac', l: 'file contents & diagnostics' }, { v: 'Opt-out', l: 'anonymous usage stats' }, { v: 'Online', l: 'license & update checks' } ],
+    s7body: 'File contents and diagnostic results are processed on your Mac. To help improve the app, it sends anonymous usage statistics such as launches, features used, app version, plan tier, and license activation, along with an identifier randomly generated on your Mac. This setting is on by default, and you can turn it off anytime in Settings. License validation and update checks use network access. AI guidance has no additional usage fee.',
+    aiLocal: 'On Mac', aiLocalLabel: 'file contents & diagnostics',
+    aiStatsSetting: 'Opt-out', aiStatsLabel: 'anonymous usage stats',
+    aiNetwork: 'Online', aiNetworkLabel: 'license & update checks',
     chatQ: 'Why has memory pressure been high lately?',
     chatA: 'Check memory pressure and swap, then review high-impact apps or unused tabs before running memory optimization.',
     chatNote: 'On-device AI — works offline',
@@ -673,33 +841,32 @@ var DICT = {
     proCta: 'Get Pro',
     s10h: "From diagnosis to cleanup and measured results.",
     colCleaner: 'Typical cleaner apps', colMonitor: 'System monitors',
-    compareRows: [
-      { label: 'Measured results', us: '✓ measured only', cleaner: 'Estimates', monitor: 'Display only' },
-      { label: 'Storage analysis & deletion', us: '✓', cleaner: '✓', monitor: '—' },
-      { label: 'Always-on monitoring', us: '✓', cleaner: '—', monitor: '✓' },
-      { label: 'On-device AI chat', us: '✓', cleaner: '—', monitor: '—' },
-      { label: 'Extra AI cost', us: '¥0', cleaner: '—', monitor: '—' },
-      { label: 'Pricing', us: '¥480/mo · ¥4,980 once', cleaner: '~¥8,000/yr (subscription)', monitor: 'Varies' },
-      { label: 'Apple notarization', us: '✓', cleaner: '✓', monitor: 'Varies' }
-    ],
+    compareMeasurementLabel: 'Measured results', compareMeasurementUs: '✓ measured only', compareMeasurementCleaner: 'Estimates', compareMeasurementMonitor: 'Display only',
+    compareStorageLabel: 'Storage analysis & deletion', compareStorageUs: '✓', compareStorageCleaner: '✓', compareStorageMonitor: '—',
+    compareMonitoringLabel: 'Always-on monitoring', compareMonitoringUs: '✓', compareMonitoringCleaner: '—', compareMonitoringMonitor: '✓',
+    compareAiLabel: 'On-device AI chat', compareAiUs: '✓', compareAiCleaner: '—', compareAiMonitor: '—',
+    compareAiCostLabel: 'Extra AI cost', compareAiCostUs: '¥0 (JPY)', compareAiCostCleaner: '—', compareAiCostMonitor: '—',
+    comparePricingLabel: 'Pricing', comparePricingUs: '¥480 (JPY)/mo · ¥4,980 (JPY) once', comparePricingCleaner: '~¥8,000 (JPY)/yr (subscription)', comparePricingMonitor: 'Varies',
+    compareNotarizationLabel: 'Apple notarization', compareNotarizationUs: '✓', compareNotarizationCleaner: '✓', compareNotarizationMonitor: 'Varies',
     s10note: '* Compared against general category tendencies, not specific products.',
     faqs: [
       { q: 'What are the limits of the free version?', a: 'Free includes memory optimization, tab analysis, diagnostics, free on-device AI guidance, storage analysis and user-approved manual cleanup. Pro adds scheduled auto-optimization, automatic disk guard, history and trends, and the full weekly report.' },
       { q: "What does “measured results” mean?", a: "The app measures memory usage before and after cleanup and shows the difference. For storage cleanup, it shows the measured change in size." },
       { q: "How is this different from memory cleaner apps?", a: "The app doesn’t repeatedly run purge to flush macOS caches. It checks memory pressure, swap, and per-app usage to identify the cause, then closes only the apps or tabs you approve. It measures the change before and after.", href: "/blog/memory/mac-memory-purge-command/", link: "Read about the macOS purge command (Japanese)" },
-      { q: 'Does AI chat cost extra? Where does my data go?', a: 'AI guidance has no additional usage fee. File contents and diagnostic results are processed on your Mac. The app sends anonymous usage statistics (launch count, features used, app version) to help improve the app. This setting is on by default, and you can turn it off anytime in Settings. License validation and update checks use network access.' },
+      { q: 'Does AI chat cost extra? Where does my data go?', a: 'AI guidance has no additional usage fee. File contents and diagnostic results are processed on your Mac. To help improve the app, it sends anonymous usage statistics such as launches, features used, app version, plan tier, and license activation, along with an identifier randomly generated on your Mac. This setting is on by default, and you can turn it off anytime in Settings. License validation and update checks use network access.' },
       { q: "Could it delete something I shouldn't lose?", a: 'Personal files and apps move to Trash. Regenerable caches, logs and temporary files are directly deleted only after the app shows the target and that it cannot be restored, and you explicitly select it. Fonts and system areas are protected.' },
       { q: "It's outside the App Store — is it safe?", a: 'It is signed with an Apple Developer ID and notarized by Apple.' },
       { q: 'Will it slow down my Mac?', a: 'It is designed for low overhead, and monitoring frequency is automatically reduced while the window is hidden.' },
-      { q: 'One-time or monthly? Refunds and cancellation?', a: "Pro is ¥480 per month or ¥4,980 as a one-time payment. You can cancel the monthly plan anytime under Settings → Plan → “Open cancellation page (Stripe)” in the app, or via “Manage / cancel subscription” in the footer. See the legal notice for refund terms.", href: PORTAL_URL, link: "Manage / cancel subscription" }
+      { q: 'One-time or monthly? Refunds and cancellation?', a: "Pro is ¥480 (JPY) per month or ¥4,980 (JPY) as a one-time payment. You can cancel the monthly plan anytime under Settings → Plan → “Open cancellation page (Stripe)” in the app, or via “Manage / cancel subscription” in the footer. See the legal notice for refund terms.", href: PORTAL_URL, link: "Manage / cancel subscription" }
     ],
     s12h: 'Real numbers, starting today.',
     s12body: 'A notarized DMG — download and get started in under a minute.',
-    s12proLink: 'Get Pro — ¥480/mo or ¥4,980 once',
+    s12proLink: 'Get Pro — ¥480 (JPY)/mo or ¥4,980 (JPY) once',
     affiliateDisclosure: 'Storage product recommendations in the app include affiliate links. In supported versions, turn off “Show product recommendations (ads)” in Settings to hide them. The app does not track personal data for advertising.',
     footTokushoho: 'Legal notice (Tokushoho)', footPrivacy: 'Privacy Policy', footContact: 'Contact', footManageSub: 'Manage / cancel subscription'
   },
   zh: {
+    priceCurrency: '日元',
     pageTitle: 'AI Mac Optimizer｜Mac 诊断与清理工具',
     articlesHeading: '常见 Mac 问题的解决方法（日语文章）', articlesBrowse: '浏览全部文章 →',
     navFeatures: '功能', navSafety: '安全性', navPricing: '价格', navFaq: 'FAQ', navDownload: '免费下载',
@@ -737,8 +904,10 @@ var DICT = {
     safetySelection: '显示删除对象，并按项目选择',
     s6mockTitle: '选择要移至废纸篓的个人文件', s6mockNote: '此画面示例中的项目可从废纸篓恢复', s6mockBtn: '将 2 项移至废纸篓',
     s7h: '以本机处理为主的 AI 咨询。',
-    s7body: '文件内容和诊断结果在 Mac 本机处理。为改进应用，应用会发送匿名使用统计（启动次数、使用的功能、版本）。该设置默认开启，可随时在应用设置中关闭。许可证验证和更新检查需要联网。AI 咨询不收取额外使用费。',
-    aiStats: [ { v: '本机', l: '文件内容与诊断结果' }, { v: '可随时关闭', l: '匿名使用统计' }, { v: '需联网', l: '许可证与更新检查' } ],
+    s7body: '文件内容和诊断结果在 Mac 本机处理。为改进应用，应用会发送匿名使用统计（如启动次数、使用的功能、版本、方案类别和许可证激活情况），以及在 Mac 本机随机生成的标识符。该设置默认开启，可随时在应用设置中关闭。许可证验证和更新检查需要联网。AI 咨询不收取额外使用费。',
+    aiLocal: '本机', aiLocalLabel: '文件内容与诊断结果',
+    aiStatsSetting: '可随时关闭', aiStatsLabel: '匿名使用统计',
+    aiNetwork: '需联网', aiNetworkLabel: '许可证与更新检查',
     chatQ: '最近内存压力偏高，是什么原因？',
     chatA: '先检查内存压力与 Swap，再整理高负载应用或不用的标签页，然后执行内存优化。',
     chatNote: '端侧 AI —— 离线也可用',
@@ -759,29 +928,27 @@ var DICT = {
     proCta: '购买 Pro',
     s10h: "从诊断、整理到查看实测结果。",
     colCleaner: '一般清理类应用', colMonitor: '系统监视类应用',
-    compareRows: [
-      { label: '实测值显示', us: '✓ 仅实测', cleaner: '以预测为主', monitor: '仅显示' },
-      { label: '存储分析与删除', us: '✓', cleaner: '✓', monitor: '—' },
-      { label: '常驻监控', us: '✓', cleaner: '—', monitor: '✓' },
-      { label: '端侧 AI 咨询', us: '✓', cleaner: '—', monitor: '—' },
-      { label: '额外 AI 费用', us: '¥0', cleaner: '—', monitor: '—' },
-      { label: '价格', us: '¥480/月 · 买断 ¥4,980', cleaner: '约 ¥8,000/年（订阅制）', monitor: '因产品而异' },
-      { label: 'Apple 公证', us: '✓', cleaner: '✓', monitor: '因产品而异' }
-    ],
+    compareMeasurementLabel: '实测值显示', compareMeasurementUs: '✓ 仅实测', compareMeasurementCleaner: '以预测为主', compareMeasurementMonitor: '仅显示',
+    compareStorageLabel: '存储分析与删除', compareStorageUs: '✓', compareStorageCleaner: '✓', compareStorageMonitor: '—',
+    compareMonitoringLabel: '常驻监控', compareMonitoringUs: '✓', compareMonitoringCleaner: '—', compareMonitoringMonitor: '✓',
+    compareAiLabel: '端侧 AI 咨询', compareAiUs: '✓', compareAiCleaner: '—', compareAiMonitor: '—',
+    compareAiCostLabel: '额外 AI 费用', compareAiCostUs: '¥0 日元', compareAiCostCleaner: '—', compareAiCostMonitor: '—',
+    comparePricingLabel: '价格', comparePricingUs: '¥480 日元/月 · 买断 ¥4,980 日元', comparePricingCleaner: '约 ¥8,000 日元/年（订阅制）', comparePricingMonitor: '因产品而异',
+    compareNotarizationLabel: 'Apple 公证', compareNotarizationUs: '✓', compareNotarizationCleaner: '✓', compareNotarizationMonitor: '因产品而异',
     s10note: '※ 与各类别的一般倾向比较，并非针对特定产品。',
     faqs: [
       { q: '免费版有哪些限制？', a: 'Free 包含内存优化、标签页分析、详细诊断、免费的端侧 AI 咨询、存储分析，以及经用户确认的手动整理。Pro 增加定时自动优化、自动磁盘守护、历史与趋势和完整周报。' },
       { q: "“实测显示”是什么意思？", a: "应用测量整理前后的内存使用量，并显示两者的差值。整理存储空间时也会显示操作前后的实测容量变化。" },
       { q: "与常见的内存清理应用有什么区别？", a: "应用不会反复运行 purge 来清空 macOS 缓存。它根据内存压力、Swap 和各应用的内存占用查找原因，仅关闭您确认的应用或标签页，并显示操作前后的实测变化。", href: "/blog/memory/mac-memory-purge-command/", link: "了解 macOS 的 purge 命令（日语）" },
-      { q: 'AI 咨询要额外收费吗？数据会被发送到哪里？', a: 'AI 咨询不收取额外使用费。文件内容和诊断结果在 Mac 本机处理。为改进应用，应用会发送匿名使用统计（启动次数、使用的功能、版本）。该设置默认开启，可随时在应用设置中关闭。许可证验证和更新检查需要联网。' },
+      { q: 'AI 咨询要额外收费吗？数据会被发送到哪里？', a: 'AI 咨询不收取额外使用费。文件内容和诊断结果在 Mac 本机处理。为改进应用，应用会发送匿名使用统计（如启动次数、使用的功能、版本、方案类别和许可证激活情况），以及在 Mac 本机随机生成的标识符。该设置默认开启，可随时在应用设置中关闭。许可证验证和更新检查需要联网。' },
       { q: '会不会误删文件？', a: '个人文件和应用移至废纸篓。可再生成的缓存、日志和临时文件会先显示删除对象及无法恢复的提示，只有在您明确选择后才直接删除。字体与系统区域受保护。' },
       { q: 'App Store 之外的应用，安全吗？', a: '已使用 Apple Developer ID 签名并通过公证（Notarization）。' },
       { q: '常驻会让 Mac 变慢吗？', a: '按低负荷设计运行，窗口隐藏时会自动降低监控频率。' },
-      { q: '买断和月付选哪个？退款与退订？', a: "月付为 ¥480/月，买断为一次性支付 ¥4,980。您可以在应用的“设置 → 方案”中打开 Stripe 退订页面，也可点击本站页脚的“管理 / 取消订阅”随时退订。退款条款请参阅法律声明页面。", href: PORTAL_URL, link: "管理 / 取消订阅" }
+      { q: '买断和月付选哪个？退款与退订？', a: "月付为 ¥480 日元/月，买断为一次性支付 ¥4,980 日元。您可以在应用的“设置 → 方案”中打开 Stripe 退订页面，也可点击本站页脚的“管理 / 取消订阅”随时退订。退款条款请参阅法律声明页面。", href: PORTAL_URL, link: "管理 / 取消订阅" }
     ],
     s12h: '从今天起，用实测说话。',
     s12body: '公证 DMG，下载后几十秒即可开始使用。',
-    s12proLink: '购买 Pro —— ¥480/月 或 ¥4,980 买断',
+    s12proLink: '购买 Pro —— ¥480 日元/月 或 ¥4,980 日元 买断',
     affiliateDisclosure: '应用内的存储产品推荐包含推广（联盟营销）链接。在支持的版本中，关闭设置中的“显示产品推荐（广告）”即可隐藏推荐。应用不会出于广告目的追踪个人数据。',
     footTokushoho: '特定商取引法表记', footPrivacy: '隐私政策', footContact: '联系我们', footManageSub: '管理 / 取消订阅'
   }
@@ -795,9 +962,7 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 /* ===== リスト描画 ===== */
 function trustItem(x){ return '<div style="display:flex;align-items:center;gap:10px;font-size:12.5px;color:#6E6E73;justify-content:center"><svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="#0D9488" stroke-width="1.4"></circle><path d="M5 8.2 L7 10.2 L11 5.8" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>'+esc(x)+'</span></div>'; }
 function featureCard(f){ return '<div class="feature-card" style="background:#FFFFFF;border:1px solid #D2D2D7;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px"><span style="font-family:\'SF Mono\',ui-monospace,Menlo,monospace;font-size:12px;color:#0071E3">'+esc(f.no)+'</span><span style="font-weight:600;font-size:17px">'+esc(f.name)+'</span><span style="font-size:14px;color:#6E6E73;line-height:1.75">'+esc(f.desc)+'</span></div>'; }
-function aiStat(s){ return '<div style="border:1px solid rgba(45,212,191,0.2);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:6px"><span style="font-size:32px;font-weight:700;color:#0D9488;font-variant-numeric:tabular-nums;letter-spacing:-0.01em">'+esc(s.v)+'</span><span style="font-size:13px;color:#6E6E73">'+esc(s.l)+'</span></div>'; }
 function freeItem(x){ return '<div style="display:flex;gap:10px;font-size:13.5px;color:#1D1D1F;align-items:flex-start"><span style="color:#0071E3;font-weight:700">✓</span><span>'+esc(x)+'</span></div>'; }
-function compareRow(r){ return '<div style="display:grid;grid-template-columns:2fr 1.4fr 1.2fr 1.2fr;border-bottom:1px solid #E5E5EA;font-size:13.5px"><div style="padding:14px 24px;color:#1D1D1F">'+esc(r.label)+'</div><div style="padding:14px 20px;color:#0D9488;font-weight:600;background:rgba(45,212,191,0.05);font-variant-numeric:tabular-nums">'+esc(r.us)+'</div><div style="padding:14px 20px;color:#6E6E73">'+esc(r.cleaner)+'</div><div style="padding:14px 20px;color:#6E6E73">'+esc(r.monitor)+'</div></div>'; }
 function faqItem(f){
   var link = f.href ? ' <a href="'+f.href+'">'+esc(f.link)+'</a>' : '';
   return '<details class="faq-item"><summary><span>'+esc(f.q)+'</span><span class="plus" aria-hidden="true">＋</span></summary><p>'+esc(f.a)+link+'</p></details>';
@@ -820,9 +985,7 @@ function render(lang){
   });
   el('#trustRow').innerHTML = t.trust.map(trustItem).join('');
   el('#featureGrid').innerHTML = t.features.map(featureCard).join('');
-  el('#aiStats').innerHTML = t.aiStats.map(aiStat).join('');
   el('#freeItems').innerHTML = t.freeItems.map(freeItem).join('');
-  el('#compareRows').innerHTML = t.compareRows.map(compareRow).join('');
   faqList.innerHTML = t.faqs ? t.faqs.map(faqItem).join('') : japaneseFaq;
 }
 function setLang(lang){ render(lang); try { localStorage.setItem('amo-lang', lang); } catch (e) {} }
@@ -884,14 +1047,13 @@ function setupHeroScroll(){
   var mac = sec.querySelector('[data-mac]');
   var diskCard = sec.querySelector('[data-card="disk"]');
   var aiCard = sec.querySelector('[data-card="ai"]');
-  var showCard = function(elm, on){ if (!elm) return; elm.style.opacity = on ? '1' : '0'; elm.style.transform = on ? 'scale(1) translateY(0)' : 'scale(0.85) translateY(14px)'; };
   var pctEl = sec.querySelector('[data-hud-pct]');
   var barEl = sec.querySelector('[data-hud-bar]');
   var freedWrap = sec.querySelector('[data-hud-freed]');
   var freedNum = sec.querySelector('[data-hud-freed-num]');
   var apply = function(p){
-    showCard(diskCard, p > 0.28);
-    showCard(aiCard, p > 0.5);
+    diskCard.classList.toggle('is-visible', p > 0.28);
+    aiCard.classList.toggle('is-visible', p > 0.5);
     if (mac) mac.style.transform = 'scale(' + (0.92 + 0.14*p).toFixed(4) + ') translateY(' + (-22*p).toFixed(1) + 'px)';
     var q = Math.max(0, Math.min(1, (p - 0.12) / 0.72));
     var pct = Math.round(77 - 29*q);
@@ -921,18 +1083,17 @@ function setupHeroScroll(){
 /* ===== チャットの段階表示（S7） ===== */
 function setupChatReveal(){
   var group = el('[data-chat-group]');
-  if (!group) return;
+  if (!group || reduced) return;
   var parts = Array.prototype.slice.call(group.querySelectorAll('[data-chat-part]'));
-  if (reduced){ parts.forEach(function(p){ p.style.opacity = '1'; p.style.transform = 'none'; }); return; }
-  parts.forEach(function(p){ p.style.opacity = '0'; p.style.transform = 'translateY(14px)'; p.style.transition = 'opacity .55s cubic-bezier(0.22,1,0.36,1), transform .55s cubic-bezier(0.22,1,0.36,1)'; });
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(en){
       if (en.isIntersecting){
         io.disconnect();
-        parts.forEach(function(p, i){ setTimeout(function(){ p.style.opacity = '1'; p.style.transform = 'translateY(0)'; }, i * 500); });
+        parts.forEach(function(p, i){ setTimeout(function(){ p.classList.add('is-visible'); }, i * 500); });
       }
     });
   }, { threshold: 0.6 });
+  group.classList.add('is-pending');
   io.observe(group);
 }
 
@@ -942,15 +1103,13 @@ function setupReveals(){
   var list = els('[data-reveal]');
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(en){
-      if (en.isIntersecting){ en.target.style.opacity = '1'; en.target.style.transform = 'translateY(0)'; io.unobserve(en.target); }
+      if (en.isIntersecting){ en.target.classList.remove('is-pending'); io.unobserve(en.target); }
     });
   }, { threshold: 0.12 });
   list.forEach(function(elm){
     var r = elm.getBoundingClientRect();
     if (r.top > window.innerHeight * 0.85){
-      elm.style.opacity = '0';
-      elm.style.transform = 'translateY(24px)';
-      elm.style.transition = 'opacity .7s cubic-bezier(0.22,1,0.36,1), transform .7s cubic-bezier(0.22,1,0.36,1)';
+      elm.classList.add('is-pending');
       io.observe(elm);
     }
   });
@@ -1042,6 +1201,7 @@ function drawGraph(){
     lang = nav.indexOf('ja') === 0 ? 'ja' : nav.indexOf('zh') === 0 ? 'zh' : 'en';
   }
   render(lang);
+  document.documentElement.classList.add('js');
 
   els('.js-download').forEach(function(a){ a.setAttribute('href', DMG_URL); });
   el('.language-switch').hidden = false;
