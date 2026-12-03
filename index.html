@@ -1195,7 +1195,12 @@ function drawGraph(){
 /* ===== 起動 ===== */
 (function init(){
   var lang = null;
-  try { lang = localStorage.getItem('amo-lang'); } catch (e) {}
+  // 法務ページの言語別「戻る」リンク（?lang=en など）を最優先し、選択を保存する。
+  try {
+    var qLang = new URLSearchParams(location.search).get('lang');
+    if (qLang === 'ja' || qLang === 'en' || qLang === 'zh') { lang = qLang; try { localStorage.setItem('amo-lang', qLang); } catch (e) {} }
+  } catch (e) {}
+  if (!lang){ try { lang = localStorage.getItem('amo-lang'); } catch (e) {} }
   if (!lang){
     var nav = (navigator.language || 'ja').toLowerCase();
     lang = nav.indexOf('ja') === 0 ? 'ja' : nav.indexOf('zh') === 0 ? 'zh' : 'en';
