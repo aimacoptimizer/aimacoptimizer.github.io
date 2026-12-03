@@ -27,7 +27,7 @@
             border-bottom: 1px solid rgba(45, 55, 72, 0.3);
             padding: 1rem 2rem;
         }
-        nav { max-width: 800px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        header nav { max-width: 800px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
         .logo {
             font-size: 1.5rem; font-weight: 700;
             background: linear-gradient(135deg, #007AFF, #AF52DE);
@@ -46,6 +46,11 @@
         li { margin-bottom: 8px; font-size: 0.95rem; }
         a { color: #7c8aff; }
         strong { color: #fff; }
+        .language-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 24px; }
+        .language-summary { display: none; margin-bottom: 32px; padding: 20px; border: 1px solid #3b4566; border-radius: 12px; scroll-margin-top: 16px; }
+        .language-summary:target { display: block; }
+        .language-summary h2 { margin-top: 0; }
+        .language-summary ul { margin-bottom: 0; }
         footer { border-top: 1px solid rgba(45, 55, 72, 0.3); padding: 2rem; text-align: center; color: #666; font-size: 0.85rem; }
     </style>
 </head>
@@ -59,10 +64,33 @@
 
     <main>
         <div class="container">
-            <h1>プライバシーポリシー</h1>
+            <h1 id="ja">プライバシーポリシー</h1>
             <p class="updated">最終更新日: 2026年12月3日</p>
+            <nav class="language-nav" aria-label="言語">
+                <a href="#ja">日本語</a>
+                <a href="#en" lang="en">English</a>
+                <a href="#zh" lang="zh">简体中文</a>
+            </nav>
+            <section id="en" class="language-summary" lang="en">
+                <h2>Privacy policy summary</h2>
+                <ul>
+                    <li><strong>On your Mac.</strong> The app processes file contents and names, memory contents, and diagnostics on your Mac. AI guidance also runs on the device.</li>
+                    <li><strong>App usage statistics.</strong> Anonymous usage statistics are on by default. You can turn them off anytime in the app’s Settings. The app sends usage events, such as launches and features used, and a randomly generated identifier to Google Analytics to improve the app.</li>
+                    <li><strong>Website analytics.</strong> This site uses Google Analytics 4 to measure page views (<code>page_view</code>), download clicks (<code>download_click</code>), clicks to start Stripe checkout (<code>begin_checkout</code>), and returns to the site with a purchase-success flag (<code>purchase</code>). The app’s usage statistics setting controls app analytics only.</li>
+                    <li><strong>Affiliate links.</strong> In-app storage product recommendations include affiliate links. The developer may earn a commission on purchases through those links. In supported versions, turn off “Show product recommendations (ads)” in Settings to hide them. The app does not track personal data for advertising.</li>
+                </ul>
+            </section>
+            <section id="zh" class="language-summary" lang="zh">
+                <h2>隐私政策摘要</h2>
+                <ul>
+                    <li><strong>本机处理。</strong>应用在 Mac 本机处理文件内容、文件名、内存内容和诊断结果。AI 咨询也在本机运行。</li>
+                    <li><strong>应用使用统计。</strong>匿名使用统计默认开启，可随时在应用设置中关闭。为改进应用，应用会向 Google Analytics 发送启动、功能使用等统计事件和随机生成的标识符。</li>
+                    <li><strong>网站分析。</strong>本网站使用 Google Analytics 4 统计页面浏览（<code>page_view</code>）、下载点击（<code>download_click</code>）、前往 Stripe 结账的点击（<code>begin_checkout</code>），以及带有购买成功标记的回访（<code>purchase</code>）。应用内的使用统计开关仅控制应用统计。</li>
+                    <li><strong>推广链接。</strong>应用内的存储产品推荐包含联盟营销链接。通过链接购买时，开发者可能获得佣金。在支持的版本中，可关闭设置中的“显示产品推荐（广告）”来隐藏推荐。应用不会出于广告目的追踪个人数据。</li>
+                </ul>
+            </section>
 
-            <p>AI Mac Optimizer（以下「本アプリ」）は、ユーザーのプライバシーを最優先に設計されています。本ポリシーは、本アプリが扱う情報とその取り扱いについて説明します。</p>
+            <p>本ポリシーは、AI Mac Optimizer（以下「本アプリ」）と本ウェブサイトが扱う情報とその取り扱いについて説明します。</p>
 
             <h2>1. ローカルで処理する情報</h2>
             <p>本アプリは、<strong>ファイル内容・ファイル名・メモリ内容・診断結果を外部サーバーへ送信しません。</strong>メモリ・ディスク・プロセス・健康状態などの分析は、あなたのMac上で処理します。</p>
@@ -72,27 +100,37 @@
                 <li>広告目的の個人データ収集は行いません。</li>
             </ul>
 
-            <h2>2. 匿名の使用統計</h2>
+            <h2>2. アプリの匿名の使用統計</h2>
             <p>アプリの改善のため、匿名の使用統計を Google Analytics へ送信します。送信するのは、初回起動・起動・1日1回の利用、使われたタブ、ライセンスの有効化（どのプランになったか）、アプリのバージョン、Free/Proの区分などの匿名イベントと、端末内でランダムに生成した識別子だけです。ファイル名・メモリ内容・診断結果・ライセンスキー・個人データは含みません。</p>
-            <p>この設定は初期状態でONです。初回の画面またはアプリ内のお知らせでお伝えし、設定の「匿名の使用統計を送信」からいつでもOFFにできます。OFFにすると一切送信しません。</p>
+            <p>この設定は初期状態でONです。初回の画面またはアプリ内のお知らせでお伝えし、設定の「匿名の使用統計を送信」からいつでもOFFにできます。OFFにすると、アプリの使用統計の送信が停止します。</p>
 
-            <h2>3. 通知について</h2>
+            <h2>3. ウェブサイトのアクセス解析</h2>
+            <p>本ウェブサイトでは、サイトやダウンロード・購入導線の利用状況を把握するために Google Analytics 4（GA4）を使用しています。計測する主な項目は以下のとおりです。</p>
+            <ul>
+                <li>サイトのページ閲覧（<code>page_view</code>）</li>
+                <li>ダウンロードリンクのクリック（<code>download_click</code>）</li>
+                <li>Stripe の決済ページへ進むリンクのクリック（<code>begin_checkout</code>）</li>
+                <li>購入成功を示すパラメータが付いたページへの戻り（<code>purchase</code>）</li>
+            </ul>
+            <p>これらのイベントにアプリ内のファイル内容や診断結果、Stripe が取り扱うカード情報は含めません。アプリの使用統計設定はアプリ内の計測に適用されます。</p>
+
+            <h2>4. 通知について</h2>
             <p>閾値通知・週次の最適化レポートは、macOS の通知機能を用いて<strong>ローカルで生成・表示</strong>されます。通知の内容が外部に送信されることはありません。</p>
 
-            <h2>4. ライセンス・決済・更新に関する情報</h2>
+            <h2>5. ライセンス・決済・更新に関する情報</h2>
             <p>Pro プランをご購入いただく場合、決済は <strong>Stripe</strong>（外部決済事業者）を通じて行われます。お名前・メールアドレス・カード情報等は Stripe が取り扱い、本アプリの開発者はカード情報を保持しません。詳細は <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe のプライバシーポリシー</a> をご確認ください。</p>
             <p>ライセンスの有効性を確認するため、アプリがライセンスキーを確認用サーバーへ送信することがあります。また、アプリの更新確認と公証済み更新ファイルのダウンロードにGitHub Releasesへの通信を使用します。</p>
 
-            <h2>5. ストレージ関連のおすすめ製品</h2>
+            <h2>6. ストレージ関連のおすすめ製品</h2>
             <p>アプリ内のストレージ関連のおすすめ製品には、PR（アフィリエイトリンク）が含まれます。リンク経由で購入されると、開発者が紹介料を受け取る場合があります。対応バージョンでは、設定の「おすすめ製品（PR）を表示」をオフにして非表示にできます。本アプリは広告目的で個人データを追跡しません。</p>
 
-            <h2>6. データの保存場所と削除</h2>
+            <h2>7. データの保存場所と削除</h2>
             <p>本アプリが生成するデータ（履歴・設定等）は、あなたのMacの「アプリケーションサポート」領域に保存されます。アプリを削除すれば、これらのデータも削除されます。</p>
 
-            <h2>7. お問い合わせ</h2>
+            <h2>8. お問い合わせ</h2>
             <p>本ポリシーに関するお問い合わせは、<a href="mailto:kurosu@i-kasa.com">kurosu@i-kasa.com</a> までご連絡ください。</p>
 
-            <h2>8. 改定</h2>
+            <h2>9. 改定</h2>
             <p>本ポリシーは、必要に応じて改定されることがあります。重要な変更がある場合は、本ページ上で告知します。</p>
         </div>
     </main>
